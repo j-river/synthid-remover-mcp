@@ -6,7 +6,7 @@ Inspect C2PA Content Credentials (`JUMBF` / `caBX` / `APP11` / MP4 `uuid`), EXIF
 
 An open-source companion to **[SynthID Remover](https://synthid-remover.net/)** and **[ai-watermark-inspector](https://github.com/j-river/ai-watermark-inspector)**.
 
-**[Documentation & Setup Guide](https://j-river.github.io/synthid-remover-mcp/)** · [Tool Reference](docs/tool-reference.md)
+**[Documentation & Setup Guide](https://j-river.github.io/synthid-remover-mcp/)** · **[Read the Docs Manual](https://synthid-remover-mcp.readthedocs.io/)** · [Tool Reference](docs/tool-reference.md)
 
 **Scope boundary:** This MCP server inspects and strips open-standard binary container metadata (`C2PA`, `EXIF`, `XMP`, `IPTC`, `ID3`, MP4 `uuid`) and applies pure RGBA reverse-alpha-blending math locally with zero network requests and zero file writes. It does **not** decode Google's private-key invisible SynthID signal or run cloud media reconstruction. For invisible pixel-level, audio, or video SynthID workflows, see **[SynthID Remover](https://synthid-remover.net/)** ([Detector](https://synthid-remover.net/synthid-detector) · [Audio](https://synthid-remover.net/audio-synthid-remover) · [Video](https://synthid-remover.net/video-synthid-remover)). No paid credits, account, or API key are used by this MCP.
 

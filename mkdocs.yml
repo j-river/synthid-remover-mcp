@@ -1,0 +1,34 @@
+site_name: SynthID Remover MCP Documentation
+site_description: Local stdio Model Context Protocol (MCP) server for inspecting C2PA JUMBF, EXIF, XMP, and IPTC AI provenance tags, losslessly stripping image metadata, and inverting corner alpha overlays.
+site_author: SynthID Remover Open-Source Team
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://synthid-remover-mcp.readthedocs.io/en/latest/"]
+repo_url: https://github.com/j-river/synthid-remover-mcp
+repo_name: j-river/synthid-remover-mcp
+docs_dir: docs
+site_dir: _rtd_site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+
+nav:
+  - Overview & Architecture: index.md
+  - Client Setup (Claude, Cursor, Docker): client-setup.md
+  - MCP Tool Reference: tool-reference.md
+  - Security & Watermark Layer Scope: security-and-scope.md

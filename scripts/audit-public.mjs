@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const skip = new Set([".git", "node_modules", ".artifacts", "_site"]);
+const skip = new Set([".git", "node_modules", ".artifacts", "_site", "_rtd_site"]);
 
 const signatures = [
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
