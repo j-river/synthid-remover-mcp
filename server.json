@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.j-river/synthid-remover",
+  "title": "SynthID Remover MCP — C2PA & AI Provenance Tools",
+  "description": "Inspect C2PA, EXIF, XMP & IPTC AI provenance tags and losslessly strip PNG/JPEG/WebP headers.",
+  "websiteUrl": "https://synthid-remover.net/",
+  "repository": {
+    "url": "https://github.com/j-river/synthid-remover-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "synthid-remover-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SYNTHID_MEDIA_ROOT",
+          "description": "Optional existing local directory for read-only media provenance inspection; omit to keep local file reads disabled.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

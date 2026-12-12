@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SynthID Remover MCP — Local C2PA, EXIF &amp; AI Provenance MCP Server</title>
+  <meta name="description" content="Open-source Model Context Protocol (MCP) server for inspecting C2PA Content Credentials, EXIF/XMP/IPTC AI provenance tags, and losslessly stripping PNG/JPEG/WebP metadata locally." />
+  <link rel="canonical" href="https://j-river.github.io/synthid-remover-mcp/" />
+  <meta property="og:title" content="SynthID Remover MCP — Local C2PA &amp; AI Provenance Tools" />
+  <meta property="og:description" content="4 read-only local stdio MCP tools for Claude Desktop, Cursor, Windsurf, and Antigravity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://j-river.github.io/synthid-remover-mcp/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "synthid-remover-mcp",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform (Node.js >= 22)",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://j-river.github.io/synthid-remover-mcp/",
+    "codeRepository": "https://github.com/j-river/synthid-remover-mcp",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#059669; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); }
+    .brand { font-weight:700; font-size:16px; color:var(--text); text-decoration:none; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; }
+    .nav a { color:var(--muted); text-decoration:none; font-weight:600; }
+    .nav a:hover { color:var(--text); text-decoration:underline; }
+    .badge { display:inline-block; margin-top:26px; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    h1 { margin:12px 0; font-size:clamp(26px, 4vw, 36px); line-height:1.2; letter-spacing:-0.02em; }
+    h2 { margin-top:36px; font-size:21px; letter-spacing:-0.01em; }
+    .lead { color:var(--muted); font-size:16px; max-width:720px; }
+    pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:12px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:var(--card); margin-top:14px; }
+    table { width:100%; min-width:580px; border-collapse:collapse; font-size:13px; text-align:left; }
+    th, td { padding:12px 14px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+    th { background:#f8fafc; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .card a { color:#0f172a; font-weight:700; text-decoration:none; }
+    .card a:hover { text-decoration:underline; color:var(--accent); }
+    .card p { margin:6px 0 0; font-size:13px; color:var(--muted); }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); }
+    footer a { color:var(--text); font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://j-river.github.io/synthid-remover-mcp/">synthid-remover-mcp</a>
+      <nav class="nav">
+        <a href="https://github.com/j-river/synthid-remover-mcp">GitHub Repo</a>
+        <a href="https://j-river.github.io/ai-watermark-inspector/">Browser Lab</a>
+        <a href="https://synthid-remover.net/synthid-detector">Online Detector</a>
+        <a href="https://synthid-remover.net/">SynthID Remover</a>
+      </nav>
+    </header>
+
+    <span class="badge">Model Context Protocol (MCP) · Stdio · Read-Only &amp; Zero Network Calls</span>
+    <h1>Local C2PA, EXIF &amp; AI Provenance MCP Server</h1>
+    <p class="lead">
+      Give Claude Desktop, Cursor, Windsurf, and Antigravity deterministic local tools to inspect C2PA JUMBF Content Credentials,
+      EXIF/XMP/IPTC AI provenance tags, MP4 <code>uuid</code> boxes, and losslessly strip PNG/JPEG/WebP container headers in memory.
+    </p>
+
+    <h2>1. Quick Configuration</h2>
+    <pre><code>{
+  "mcpServers": {
+    "synthid-remover": {
+      "command": "npx",
+      "args": ["-y", "synthid-remover-mcp@0.1.0"],
+      "env": {
+        "SYNTHID_MEDIA_ROOT": "/optional/read-only/media/folder"
+      }
+    }
+  }
+}</code></pre>
+
+    <h2>2. Exposed MCP Tools</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool Name</th>
+            <th>Inputs</th>
+            <th>Capabilities &amp; Guarantees</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>inspect_media_provenance</code></td>
+            <td><code>mediaBase64</code> or sandboxed <code>relativePath</code></td>
+            <td>Parses PNG, JPEG, WebP, MP4, MOV, MP3, and WAV chunks for C2PA JUMBF manifests, EXIF/XMP, IPTC <code>trainedAlgorithmicMedia</code>, and AI vendor claims.</td>
+          </tr>
+          <tr>
+            <td><code>strip_image_metadata</code></td>
+            <td><code>imageBase64</code> (PNG / JPEG / WebP)</td>
+            <td>Losslessly drops C2PA, EXIF, XMP, IPTC, and text chunks in memory with zero pixel re-encoding and zero disk writes.</td>
+          </tr>
+          <tr>
+            <td><code>invert_corner_alpha_overlay</code></td>
+            <td>Raw <code>rgbaBase64</code> + 8-bit <code>alphaBase64</code> mask</td>
+            <td>Deterministically inverts alpha compositing <code>(blended - α·overlay)/(1 - α)</code> on corner patches up to 256×256 px.</td>
+          </tr>
+          <tr>
+            <td><code>compare_watermark_layers</code></td>
+            <td><code>modality</code> (<code>image</code> / <code>audio</code> / <code>video</code>)</td>
+            <td>Explains container metadata vs. visible corner emblems vs. invisible signal-level SynthID across Google Gemini/Imagen, Lyria, Veo, OpenAI, and Firefly.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Web Tools &amp; Multimodal Companion Workflows</h2>
+    <p style="font-size:14px;color:var(--muted);">
+      Local MCP tools operate strictly on open-standard container headers and supplied RGBA patches. When working with
+      invisible signal-level watermarks (which survive screenshots and metadata stripping), use the companion web tools:
+    </p>
+    <div class="cards">
+      <div class="card">
+        <a href="https://synthid-remover.net/">SynthID Remover (Image, Audio &amp; Video) →</a>
+        <p>Clean invisible pixel-level SynthID, C2PA metadata, and visible corner marks in one pass.</p>
+      </div>
+      <div class="card">
+        <a href="https://synthid-remover.net/synthid-detector">Free SynthID &amp; C2PA Detector →</a>
+        <p>Inspect C2PA/EXIF/IPTC provenance locally in your browser and cross-check official detectors.</p>
+      </div>
+      <div class="card">
+        <a href="https://synthid-remover.net/gemini-watermark-remover">Free Gemini Watermark Remover →</a>
+        <p>Remove visible bottom-right Gemini corner sparkles 100% locally in your browser.</p>
+      </div>
+      <div class="card">
+        <a href="https://synthid-remover.net/c2pa-metadata-remover">Free C2PA &amp; EXIF Metadata Remover →</a>
+        <p>Strip Content Credentials and IPTC AI tags locally with zero uploads.</p>
+      </div>
+      <div class="card">
+        <a href="https://synthid-remover.net/audio-synthid-remover">Audio SynthID Remover →</a>
+        <p>Clean invisible spectrogram watermarks from Lyria and NotebookLM audio tracks.</p>
+      </div>
+      <div class="card">
+        <a href="https://synthid-remover.net/video-synthid-remover">Video SynthID Remover →</a>
+        <p>Dual-stream frame + soundtrack cleaning for Google Veo AI video clips.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:24px;font-size:14px;color:var(--muted);">
+      Deep-dive benchmarks and specification notes:
+      <a href="https://synthid-remover.net/guides">SynthID vs. C2PA Engineering Guides</a> ·
+      Standalone JS/CLI package:
+      <a href="https://github.com/j-river/ai-watermark-inspector">ai-watermark-inspector</a>.
+    </p>
+
+    <footer>
+      MIT Licensed open-source MCP server by <a href="https://github.com/j-river">j-river</a> for
+      <a href="https://synthid-remover.net/">SynthID Remover</a>. Independent project; not affiliated with Google LLC, OpenAI, or Anthropic.
+    </footer>
+  </div>
+</body>
+</html>

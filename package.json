@@ -1,0 +1,61 @@
+{
+  "name": "synthid-remover-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP tools to inspect C2PA Content Credentials, EXIF/XMP/IPTC AI provenance tags, losslessly strip PNG/JPEG/WebP metadata, and invert corner alpha overlays.",
+  "type": "module",
+  "license": "MIT",
+  "author": "j-river",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "synthid-remover-mcp": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/server.js"
+  },
+  "files": [
+    "src/",
+    "docs/",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/j-river/synthid-remover-mcp.git"
+  },
+  "homepage": "https://synthid-remover.net/",
+  "bugs": {
+    "url": "https://github.com/j-river/synthid-remover-mcp/issues"
+  },
+  "mcpName": "io.github.j-river/synthid-remover",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "c2pa",
+    "content-credentials",
+    "synthid",
+    "ai-watermark",
+    "exif",
+    "iptc",
+    "gemini-watermark"
+  ],
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/core.js && node --check src/server.js && node --check src/cli.js && npm test",
+    "audit:public": "node scripts/audit-public.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
