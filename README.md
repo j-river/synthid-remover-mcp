@@ -1,5 +1,7 @@
 # SynthID Remover MCP — C2PA & AI Provenance Inspection Tools
 
+[![j-river/synthid-remover-mcp MCP server](https://glama.ai/mcp/servers/j-river/synthid-remover-mcp/badges/score.svg)](https://glama.ai/mcp/servers/j-river/synthid-remover-mcp)
+
 Inspect C2PA Content Credentials (`JUMBF` / `caBX` / `APP11` / MP4 `uuid`), EXIF/XMP headers, and IPTC `trainedAlgorithmicMedia` AI provenance tags, losslessly strip PNG/JPEG/WebP container metadata in memory, and deterministically invert known corner alpha overlays from any local MCP client (Claude Desktop, Cursor, Windsurf, Antigravity).
 
 An open-source companion to **[SynthID Remover](https://synthid-remover.net/)** and **[ai-watermark-inspector](https://github.com/j-river/ai-watermark-inspector)**.
@@ -77,6 +79,14 @@ npm run check
 | `compare_watermark_layers` | `modality` (`image` / `audio` / `video`) and optional `source` | Technical breakdown of container C2PA/EXIF vs. visible corner marks vs. invisible signal-level SynthID |
 
 All four tools declare `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`. No tool makes outbound network calls or writes files to disk.
+
+---
+
+## Try & Inspect on Glama
+
+You can inspect this server's schema and quality score on **[Glama MCP Servers](https://glama.ai/mcp/servers/j-river/synthid-remover-mcp)**:
+- Browse all four registered MCP tools, annotations, and security checks
+- Test tool calls interactively online using **[Glama MCP Inspector](https://glama.ai/mcp/inspector)** before installing locally
 
 ---
 
